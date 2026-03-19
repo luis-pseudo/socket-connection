@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.geometry.Insets?>
+
+<TabPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity"
+   prefHeight="400.0" prefWidth="500.0" tabClosingPolicy="UNAVAILABLE"
+   xmlns="http://javafx.com/javafx/22.0.2" xmlns:fx="http://javafx.com/fxml/1"
+   fx:controller="com.main.ProductPaneController">
+   <tabs>
+      <Tab text="Crear Producto">
+         <content>
+            <VBox spacing="15" styleClass="container">
+               <Label fx:id="titleLabel" text="Crear producto" />
+               
+               <VBox spacing="5">
+                  <Label styleClass="form-label" text="Nombre:" />
+                  <TextField fx:id="nameField" styleClass="form-input" />
+               </VBox>
+               
+               <VBox spacing="5">
+                  <Label styleClass="form-label" text="Precio:" />
+                  <TextField fx:id="priceField" styleClass="form-input" />
+               </VBox>
+               
+               <Button fx:id="createButton" styleClass="primary-button" text="Crear" />
+            </VBox>
+         </content>
+      </Tab>
+      <Tab text="Mostrar Productos">
+         <content>
+            <VBox spacing="15" styleClass="container">
+               <HBox spacing="10">
+                  <Button fx:id="refreshButton" styleClass="primary-button" text="Actualizar lista" />
+                  <Button fx:id="deleteFileButton" styleClass="primary-button" text="Eliminar datos" />
+               </HBox>
+               <TableView fx:id="productTable" prefHeight="300.0">
+                  <columns>
+                     <TableColumn text="ID" prefWidth="50.0" fx:id="idColumn" />
+                     <TableColumn text="Nombre" prefWidth="200.0" fx:id="nameColumn" />
+                     <TableColumn text="Precio" prefWidth="150.0" fx:id="priceColumn" />
+                  </columns>
+               </TableView>
+            </VBox>
+         </content>
+      </Tab>
+      <Tab text="Red">
+         <content>
+            <VBox spacing="15" styleClass="container">
+               <Label text="Conexión de Red" styleClass="form-label" />
+               
+               <VBox spacing="5">
+                  <Label styleClass="form-label" text="Dirección IP remota:" />
+                  <TextField fx:id="remoteIPField" styleClass="form-input" promptText="192.168.1.100" />
+               </VBox>
+               
+               <HBox spacing="10">
+                  <Button fx:id="checkConnectionButton" styleClass="primary-button" text="Verificar conexión" />
+                  <Button fx:id="requestDataButton" styleClass="primary-button" text="Solicitar datos" />
+               </HBox>
+               
+               <Label fx:id="connectionStatusLabel" text="Estado: Desconectado" />
+            </VBox>
+         </content>
+      </Tab>
+   </tabs>
+</TabPane>
